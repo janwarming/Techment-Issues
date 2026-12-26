@@ -1,0 +1,68 @@
+name: Report a bug
+description: Report a problem with a Techment game, app, or website.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This report and its attachments will be public.** Leave out private data, confidential builds, source code, and security vulnerabilities.
+
+        [Search existing reports](https://github.com/janwarming/Techment-Issues/issues?q=is%3Aissue) before filing. Use one report per bug and include the project name in the title.
+  - type: input
+    id: project
+    attributes:
+      label: Project
+      description: Enter the public name of the game, app, or website.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or build
+      description: If no version is shown, give the date you saw the problem.
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Device and platform
+      placeholder: Windows 11, Chrome, keyboard and mouse
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: What did you do just before the problem appeared? If it happened once, describe what you remember.
+      placeholder: |
+        1. Open Settings.
+        2. Turn off music and save.
+        3. Restart the game.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+      placeholder: Music stays off after restarting.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead?
+      description: Include any error message. You can attach a screenshot or short clip after removing private details.
+      placeholder: Music starts playing again even though the setting is off.
+    validations:
+      required: true
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: How often does it happen?
+      options:
+        - Every time
+        - Sometimes
+        - Only once so far
+        - Unsure
+    validations:
+      required: true
